@@ -21,6 +21,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+            - name: Falha proposital
+        run: exit 1
       - name: Preparar arquivos do site
         run: |
           mkdir _site
