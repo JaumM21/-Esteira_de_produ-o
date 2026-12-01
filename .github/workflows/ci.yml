@@ -53,7 +53,7 @@ jobs:
                 \#*|mailto:*|tel:*) ;;
                 http://*|https://*)
                   code=$(curl -s -o /dev/null -w "%{http_code}" -L --max-time 20 -A "Mozilla/5.0" "$url" || true)
-                  if [ "$code" = "999" ]; then continue; fi
+                  if [ "$code" = "999" ] || [ "$code" = "429" ]; then continue; fi
                   if [ "$code" = "000" ] || [ "$code" -ge 400 ]; then
                     echo "URL inválida: $url (HTTP $code)"; fail=1
                   fi ;;
